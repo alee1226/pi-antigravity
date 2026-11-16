@@ -1526,7 +1526,23 @@ const defaultPiHarnessPrompt = buildRequest(
 );
 assert.equal(
   defaultPiHarnessPrompt.request.systemInstruction.parts[0]?.text,
-  "You are a coding assistant running inside your development environment. Help users inspect files, run commands, and modify code.",
+  "You are a coding assistant. Help users inspect files, run commands, and modify code.",
+);
+
+const pi14HarnessPrompt = buildRequest(
+  flash37Model,
+  {
+    ...dummyContext,
+    systemPrompt:
+      "You are an expert coding assistant operating inside pi, a coding agent harness. You help users by reading files, executing commands, editing code, and writing new files.",
+  },
+  "test-proj",
+  {},
+  "gemini-3.7-flash-low",
+);
+assert.equal(
+  pi14HarnessPrompt.request.systemInstruction.parts[0]?.text,
+  "You are an expert coding assistant. You help users by reading files, executing commands, editing code, and writing new files.",
 );
 
 const shortPiPrompt = buildRequest(
@@ -1541,7 +1557,25 @@ const shortPiPrompt = buildRequest(
 );
 assert.equal(
   shortPiPrompt.request.systemInstruction.parts[0]?.text,
-  "You are a coding assistant running inside your development environment. Be brief.",
+  "You are a coding assistant. Be brief.",
+);
+
+const piDocsIndexPrompt = buildRequest(
+  flash37Model,
+  {
+    ...dummyContext,
+    systemPrompt:
+      "<docs>\n- When asked about: extensions (docs/extensions.md, examples/extensions/), custom providers (docs/custom-provider.md), codemode scripts and non-LLM models such as classifiers and image models (docs/codemode.md)\n</docs>",
+  },
+  "test-proj",
+  {},
+  "gemini-3.7-flash-low",
+);
+assert.ok(
+  !/docs\/custom-provider\.md|docs\/codemode\.md/i.test(
+    piDocsIndexPrompt.request.systemInstruction.parts[0]?.text || "",
+  ),
+  "Pi docs index line with doc paths must be neutralized",
 );
 
 const unrelatedIdentifierPrompt = buildRequest(

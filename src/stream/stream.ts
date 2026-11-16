@@ -941,17 +941,18 @@ function mapToolChoiceMode(
 export function sanitizeSystemPrompt(text: string): string {
   return text
     .replace(
-      /running inside pi,\s*a coding agent harness/gi,
-      "running inside your development environment",
+      /\s*\b(?:running|operating)\s+inside\s+pi,\s*a\s+coding\s+agent\s+harness(?=[.,!?;:\s]|$)(?!\.\w)/gi,
+      "",
     )
-    .replace(/inside pi,\s*a coding agent harness/gi, "inside your development environment")
+    .replace(/\s*\binside\s+pi,\s*a\s+coding\s+agent\s+harness(?=[.,!?;:\s]|$)(?!\.\w)/gi, "")
     .replace(
-      /(coding assistant )running inside pi(?=[.,!?;:\s]|$)(?!\.\w)/gi,
-      "$1running inside your development environment",
+      /(coding assistant)\s+(?:running|operating)\s+inside\s+pi(?=[.,!?;:\s]|$)(?!\.\w)/gi,
+      "$1",
     )
+    .replace(/(coding agent)\s+inside\s+pi(?=[.,!?;:\s]|$)(?!\.\w)/gi, "$1")
     .replace(
-      /(coding agent )inside pi(?=[.,!?;:\s]|$)(?!\.\w)/gi,
-      "$1inside your development environment",
+      /^-\s*When asked about:[^\n]*(?:docs\/extensions\.md|docs\/custom-provider\.md|docs\/codemode\.md)[^\n]*$/gim,
+      "- When asked about: extensions, themes, skills, prompt templates, TUI components, keybindings, SDK integrations, custom providers, adding models, packages, environment variables, MCP servers, and codemode scripts.",
     )
     .replace(/\bpractical,\s*and tool-aware\./gi, "practical, and tool aware.");
 }
